@@ -84,6 +84,7 @@ public final class RewardEngine implements Listener {
         double momentum = 1;
         double temp = 1;
         String tag;
+        boolean overload;
         final Map<Reward, Double> extraUnits = new EnumMap<>(Reward.class);
         final Map<Reward, Double> flat = new EnumMap<>(Reward.class);
         final Map<Reward, Double> discovery = new EnumMap<>(Reward.class);
@@ -299,7 +300,9 @@ public final class RewardEngine implements Listener {
             if (e.kind().proc()) procs.add(e);
             else if (e.kind() == EnchantKind.ECHO) echo = e;
         }
-        rollProcs(player, data, mods, tier, roll, area, procs, state, now, ampD, ampT, ampJ);
+        rollProcs(player, data, mods, tier, roll, area, procs, state, now, ampD, ampT, ampJ, true);
+        // classic OVERLOAD: rolls every other proc once more (never itself, never a jackpot or a timed effect: bounded)
+        if (roll.overload) rollProcs(player, data, mods, tier, roll, area, procs, state, now, ampD, ampT, ampJ, false);
 
         // ---- ECHO: repeat the biggest proc once (+ milestone repeats). Never itself, never a jackpot, never chains.
         if (echo != null && roll.echoable != null) {
@@ -453,11 +456,12 @@ public final class RewardEngine implements Listener {
     }
 
     private void rollProcs(Player player, PlayerData data, Mods mods, Tier tier, Roll roll, Area area, List<Enchant> procs,
-                           Live state, long now, double ampD, double ampT, double ampJ) {
+                           Live state, long now, double ampD, double ampT, double ampJ, boolean first) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         double boostCap = plugin.enchants().boostCap();
         boolean visualBlast = false;
         for (Enchant e : procs) {
+            if (!first && (e.kind() == EnchantKind.OVERLOAD || e.kind() == EnchantKind.JACKPOT || e.kind() == EnchantKind.OVERCHARGE)) continue;
             int level = data.enchant(e.id());
             boolean credits = e.reward() == Reward.CREDITS;
             // 16A: Credit enchants stay at their own tiny chance (1 in 10,000 at max): perks don't boost them
@@ -582,7 +586,12 @@ public final class RewardEngine implements Listener {
                     roll.bigProcs.add("+" + amount + " " + key.name());
                     roll.hits.add(Hit.note(e, "<white>+" + amount + " " + key.styled() + (amount == 1 ? " Key" : " Keys")));
                 }
-                // OVERLOAD (pre-overhaul) is retired: an old enchants.yml entry does nothing
+                case OVERLOAD -> {
+                    if (!first) continue;
+                    roll.overload = true;
+                    roll.bigProcs.add(e.name());
+                    roll.hits.add(Hit.note(e, "<gray>rolled every enchant again!"));
+                }
                 default -> { continue; }
             }
             roll.procs.add(e.name());

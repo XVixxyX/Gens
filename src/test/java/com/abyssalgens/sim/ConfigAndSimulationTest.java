@@ -19,23 +19,33 @@ import static org.junit.jupiter.api.Assertions.*;
 class ConfigAndSimulationTest {
 
     static final File RES = new File("src/main/resources");
-    static final Set<String> KINDS = Set.of("BOOST", "PROC_BONUS", "EXPLOSION", "LAYER", "CHAIN", "JACKPOT", "OVERCHARGE",
+    static final Set<String> KINDS = Set.of("BOOST", "PROC_BONUS", "EXPLOSION", "LAYER", "CHAIN", "JACKPOT", "OVERCHARGE", "OVERLOAD",
             "CHARGE", "ECHO", "AMPLIFY", "DISCOVERY", "LUCK", "MULTI_CATCH", "LURE", "MOMENTUM", "KEY_FINDER");
 
     @Test
     void enchantsAreDistinctAndValid() {
         Cfg c = new Cfg(RES);
+        YamlConfiguration raw = YamlConfiguration.loadConfiguration(new File(RES, "enchants.yml"));
+        Set<String> classic = new HashSet<>();
+        for (String mode : Cfg.MODES) for (Map<?, ?> m : raw.getMapList(mode)) {
+            if (Boolean.TRUE.equals(m.get("classic"))) classic.add(String.valueOf(m.get("id")));
+        }
+        assertEquals(100, classic.size(), "every pre-overhaul enchant that has no new definition is back as a classic enchant");
         Set<String> ids = new HashSet<>();
         for (String mode : Cfg.MODES) {
             List<Cfg.Ench> list = c.enchants.get(mode);
-            assertTrue(list.size() >= 10 && list.size() <= 16, mode + " should have 10-16 enchants, has " + list.size());
+            assertTrue(list.size() >= 40 && list.size() <= 70, mode + " should have 40-70 enchants (classic + new), has " + list.size());
+            int[] perTier = new int[7];
             Set<String> kinds = new HashSet<>();
             for (Cfg.Ench e : list) {
                 assertTrue(ids.add(e.id()), "duplicate id " + e.id());
                 assertTrue(KINDS.contains(e.kind()), e.id() + ": unknown kind " + e.kind());
                 assertTrue(e.max() > 0 && e.cost() > 0, e.id() + ": max / cost");
                 assertTrue(Double.isFinite(e.price(0, e.max())), e.id() + ": full price must be finite");
-                if (!e.kind().equals("MOMENTUM") && !e.kind().equals("LURE") && e.growth() <= 1) {
+                int tab = e.kind().equals("MOMENTUM") ? 1 : Math.max(1, Math.min(5, e.tier()));
+                assertTrue(++perTier[tab] <= com.abyssalgens.enchant.EnchantRegistry.PER_TIER,
+                        mode + " tier " + tab + " has more enchants than the menu shows");
+                if (!classic.contains(e.id()) && !e.kind().equals("MOMENTUM") && !e.kind().equals("LURE") && e.growth() <= 1) {
                     fail(e.id() + " should use geometric growth");
                 }
                 for (Milestone m : e.milestones()) assertTrue(m.level() > 0 && m.level() <= e.max(), e.id() + ": milestone level " + m.level());
@@ -58,7 +68,11 @@ class ConfigAndSimulationTest {
         for (String mode : Cfg.MODES) for (Map<?, ?> m : old.getMapList(mode)) {
             assertTrue(priced.contains(String.valueOf(m.get("id"))), "no refund price for old enchant " + m.get("id"));
         }
-        assertEquals(24, now.getInt("migration.version"));
+        assertEquals(25, now.getInt("migration.version"));
+        // refunded ids must all have a new definition (otherwise players would lose a classic enchant)
+        Set<String> current = new HashSet<>();
+        for (String mode : Cfg.MODES) for (Map<?, ?> m : now.getMapList(mode)) current.add(String.valueOf(m.get("id")));
+        for (String id : now.getStringList("migration.refund-ids")) assertTrue(current.contains(id), "refunded id " + id + " must still exist");
     }
 
     @Test

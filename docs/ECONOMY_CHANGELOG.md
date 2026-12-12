@@ -35,18 +35,20 @@
 | Ring zones | 18, P0 → P10K | 18, P0 → P800K |
 | Enchants | 5 tiers, P0 → P10K | 5 tiers, P0 / P150-800 / P5K-20K / P80K-150K / P400K-500K |
 
-## Enchantments (`enchants.yml` v23 → v24, `enchant/*`, `gameplay/RewardEngine.java`)
+## Enchantments (`enchants.yml` v23 → v25, `enchant/*`, `gameplay/RewardEngine.java`)
 
-* 138 → 40 enchants; 1 dominant mechanic → 16 mechanics (see `docs/ENCHANTMENT_CATALOG.md`).
+* 40 new enchants with 16 mechanics (see `docs/ENCHANTMENT_CATALOG.md`), and (v25) all 100 other pre-overhaul
+  enchants kept as **classic** enchants with rebalanced gates, prices and powers (140 in total); the enchant menu shows
+  14 per tier. Only the 33 old ids that got a new definition are refunded.
 * New kinds: JACKPOT, CHAIN, OVERCHARGE, CHARGE, ECHO, AMPLIFY, DISCOVERY, LUCK. EXPLOSION now uses a sphere radius;
-  KEY_FINDER unlocks better keys with levels; OVERLOAD retired.
+  KEY_FINDER unlocks better keys with levels; OVERLOAD (classic) kept, bounded to one re-roll.
 * Level prices: arithmetic `cost x (1 + inc x (L-1))` → geometric `cost x growth^(L-1)` (old formula still supported).
 * Milestones (new): 9 effects, tooltip + chat + sound.
 * Global proc cap 2.5% → per-enchant caps (0.01% … 20%) and `proc-boost-cap: 2` on boosts.
 * Enchant prestige: Token/Pearl/XP procs only → every paying or multiplying kind.
 * `enchant-xp-scale` 0.1 → 1.
 * Momentum and CHARGE meters: active play only (`gameplay.yml active-only`).
-* Migration: one-time refund of all old levels and stars at the old prices.
+* Migration: one-time refund of the 33 redefined ids at the old prices; classic enchants keep levels and stars.
 
 ## Generators (`generators.yml` v5 → v6)
 

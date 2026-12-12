@@ -13,17 +13,17 @@ mid-season deploy hands long-time players a large refund and re-prices content t
 | `enchants.yml`, `selectors.yml`, `generators.yml`, `pets.yml`, `rings.yml`, `tools.yml`, `armor.yml` replaced by the new versions | first start (version bump; the old file is kept as `<name>-old.yml`) | `ConfigFile.loadVersioned` |
 | `gameplay.yml` is **not** replaced (it holds your mine/farm/pond regions). The new `prestige.curve`, `prestige.slots`, `active-only` and `enchant-xp-scale` values come from the jar's defaults until you copy them in | always | `GameplaySettings`, `CurveConfig` |
 | `store.yml` is **not** replaced (prices). `multi-stacking` defaults to `ADD` when missing | always | `Store` |
-| Enchant refund: every enchant level and enchant-prestige star bought before is refunded in Tokens **at the price the player paid** (old formula, `enchants.yml migration.old-prices`) and cleared | once per player, on join | `EnchantRegistry.migrateEconomy` |
+| Enchant refund: only the 33 old enchant ids that now have a **new** definition (`enchants.yml migration.refund-ids`, e.g. Token Greed, Explosive, Jackpot) are refunded in Tokens **at the price the player paid** (old formula, `migration.old-prices`) and cleared. The other 100 old enchants are back as **classic** enchants with the same id: players keep their levels and prestige stars | once per player, on join | `EnchantRegistry.migrateEconomy` |
 | Generator slots: prestige slots are recomputed with the new curve (`genSlotsMax - oldRule(P) + newRule(P)`); slots from crates, milestones and ranks are kept | once per player, on join (same flag) | `PlayerListener.onJoin` |
 | Levels: a saved level above the new band size (25) is clamped; extra XP is kept | on the next XP gain | `Leveling.levelUp` |
-| Player data gets `economy.version: 24` and `generators.overclock: 0` | on save | `DataManager` |
+| Player data gets `economy.version: 25` and `generators.overclock: 0` | on save | `DataManager` |
 
 The migration flag is `economy.version` in each player file. Players who never had enchants just get the flag.
 
 ## Mid-season deployment: consequences
 
-* **Refunds can be huge.** Old prices went up to 1e15+ Tokens per level; the refund lets a long-time player buy
-  most of the new enchant list at once. That is intended (nobody loses what they paid) but it is a power spike.
+* **Refunds can be large.** Old prices went up to 1e15+ Tokens per level; refunding the 33 redefined enchants lets a
+  long-time player buy most of the new enchant list at once. That is intended (nobody loses what they paid) but it is a power spike.
 * **Generators above the new prestige gate keep producing** but cannot be bought, upgraded or re-placed until the
   owner reaches the tier's prestige. Picking one up and putting it back will be refused.
 * **Generator slots shrink** for high-prestige players (P30,000: 10,000 old slots → ~600 new). Generators already
@@ -68,7 +68,7 @@ The migration flag is `economy.version` in each player file. Players who never h
 | generators.yml | `overclock.*` | see file | Generator Overclock |
 | enchants.yml | `proc-boost-cap` | 2.0 | boosts can at most double an enchant's own max chance |
 | enchants.yml | `feedback.*` | see file | jackpot broadcasts, event titles, milestone messages |
-| enchants.yml | `migration.version / old-prices` | 24 | one-time refund |
+| enchants.yml | `migration.version / refund-ids / old-prices` | 25 | one-time refund of the redefined ids |
 | pets.yml | `settings.slot-weights` | [1,1,1,1,.5,.5,.5,.5,.25] | weight of the k-th best pet |
 | store.yml | `multi-stacking` | ADD | rank + gamepass bonuses add |
 
@@ -81,3 +81,15 @@ New command: `/gens overclock [max]` (also a button in `/gens`).
   formulas, slot/overclock maths, number safety, config validation, a seeded simulation smoke test).
 * The migration paths were reviewed but **not run against a real server or real player files** (no server or
   production data was accessed). Test on a copy of your data first (see the checklist).
+
+## v25: classic enchants restored
+
+v24 (merged first) replaced the whole old list. v25 brings every old enchant back next to the new ones:
+
+* Same id, name, tier and mechanic, so players keep their levels and stars. Prestige gates, prices and powers were
+  rebalanced for the new economy (`sim/src/com/abyssalgens/sim/Classic.java`, see the enchants.yml header).
+* The enchant menu shows up to 14 enchants per tier (7 + 7) instead of 10. If you use the textured GUI skin, its
+  background may only frame 10 slots; check it in game.
+* A server that already ran the v24 migration (players with `economy.version: 24`) has already refunded and cleared
+  every old enchant; v25 sets those players to 25 without refunding again. Their classic enchants start at level 0.
+* Classic Overload enchants work again (one extra roll of every other proc; never itself, a jackpot or a timed effect).

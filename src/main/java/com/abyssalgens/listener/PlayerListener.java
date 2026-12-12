@@ -41,21 +41,30 @@ public final class PlayerListener implements Listener {
         plugin.boards().show(player);
         player.setFoodLevel(20);
         player.setSaturation(20f);
-        // Economy overhaul (v24): generator slots from prestige follow the new curve, and every old enchant level is
-        // refunded at its old price (the enchant list was rebuilt). Runs once per player.
+        // Economy overhaul: generator slots from prestige follow the new curve, and the old enchants that now have a new
+        // definition are refunded at their old price (classic enchants keep their levels). Runs once per player.
+        // Players already migrated by v24 (which refunded every old enchant and moved their slots) are only re-flagged:
+        // running it again would refund enchants they bought since at old prices and move their slots twice.
         boolean economyMigration = data.economyVersion() < plugin.enchants().migrationVersion();
-        if (economyMigration) {
+        boolean firstMigration = economyMigration && data.economyVersion() < 24;
+        if (firstMigration) {
             int legacySlots = plugin.leveling().legacyGenSlotsFor(data.prestige());
             int newSlots = plugin.leveling().genSlotsFor(data.prestige());
             data.genSlotsMax(Math.max(0, data.genSlotsMax() - legacySlots + newSlots));
         }
-        double economyRefund = plugin.enchants().migrateEconomy(data);
-        if (economyMigration) {
+        double economyRefund;
+        if (economyMigration && !firstMigration) {
+            data.economyVersion(plugin.enchants().migrationVersion());
+            economyRefund = 0;
+        } else {
+            economyRefund = plugin.enchants().migrateEconomy(data);
+        }
+        if (firstMigration) {
             org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> {
                 if (!player.isOnline()) return;
                 com.abyssalgens.util.Text.send(plugin, player, "<gradient:#00F5FF:#B388FF><bold>ECONOMY UPDATE</bold></gradient> "
-                        + "<gray>Enchants were rebuilt with new mechanics (/enchants).");
-                if (economyRefund > 0) com.abyssalgens.util.Text.send(plugin, player, "<gray>Every enchant level you bought was refunded: "
+                        + "<gray>New enchants were added and some were rebuilt with new mechanics (/enchants).");
+                if (economyRefund > 0) com.abyssalgens.util.Text.send(plugin, player, "<gray>Rebuilt enchants were refunded: "
                         + "<#4FC3F7>⛃ " + com.abyssalgens.util.Format.compact(economyRefund) + " Tokens<gray>.");
             }, 80L);
         }

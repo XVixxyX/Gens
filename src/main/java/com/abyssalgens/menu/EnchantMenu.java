@@ -29,8 +29,8 @@ public final class EnchantMenu extends Menu {
 
     private static final int[] MODE_SLOTS = {1, 4, 7};
     private static final int[] TIER_SLOTS = {11, 12, 13, 14, 15};
-    /** 24C: the enchant spots in reading order (5 on top, 5 below); every tier has 10 at most. */
-    private static final int[] GRID = {20, 21, 22, 23, 24, 29, 30, 31, 32, 33};
+    /** 24C: the enchant spots in reading order (7 on top, 7 below); every tier has 14 at most (classic + new enchants). */
+    private static final int[] GRID = {19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34};
     private static final Material[] TIER_PANES = {Material.LIME_STAINED_GLASS_PANE, Material.LIGHT_BLUE_STAINED_GLASS_PANE,
             Material.YELLOW_STAINED_GLASS_PANE, Material.ORANGE_STAINED_GLASS_PANE, Material.PURPLE_STAINED_GLASS_PANE};
     private static final String[] TIER_COLORS = {"<green>", "<aqua>", "<yellow>", "<gold>", "<light_purple>"};

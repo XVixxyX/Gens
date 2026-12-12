@@ -31,6 +31,7 @@ public final class Sim {
     static final long[] TARGET_COMP = {500, 2000, 5000, 12000, 25000, 50000, 85000, 125000, 190000, 280000, 400000, 550000, 750000, 1000000};
 
     public static void main(String[] args) throws Exception {
+        if (args.length > 0 && args[0].equals("classic")) { Classic.main(Arrays.copyOfRange(args, 1, args.length)); return; }
         if (args.length > 0 && args[0].equals("catalog")) { Catalog.main(Arrays.copyOfRange(args, 1, args.length)); return; }
         if (args.length > 0 && args[0].equals("fit")) { Fit.main(Arrays.copyOfRange(args, 1, args.length)); return; }
         if (args.length > 0 && args[0].equals("calibrate")) { Calibrate.main(Arrays.copyOfRange(args, 1, args.length)); return; }

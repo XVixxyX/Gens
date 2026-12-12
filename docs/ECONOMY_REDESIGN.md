@@ -64,7 +64,9 @@ A traded or gifted generator can no longer be placed below its prestige gate.
 
 ## 3. Enchantments
 
-The full list, mechanics and numbers are in `docs/ENCHANTMENT_CATALOG.md`. Summary:
+The full list, mechanics and numbers are in `docs/ENCHANTMENT_CATALOG.md`. Every pre-overhaul enchant is still there as
+a **classic** enchant (v25: same ids, so levels are kept; gates, prices and powers rebalanced so the old procs add up to
+about as much as the new families instead of x19,000). Summary of the new enchants:
 
 * **16 mechanics instead of 1.** Reliable (BOOST, PROC_BONUS), destruction (EXPLOSION sphere, LAYER, CHAIN cascade),
   jackpot (JACKPOT with bad-luck protection), temporary (OVERCHARGE timed / action-counted, CHARGE meters and

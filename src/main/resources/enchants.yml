@@ -45,9 +45,15 @@
 # =========================================================
 
 # Bumped when the enchant list changes. An older enchants.yml is backed up and replaced automatically.
-# v24 (economy overhaul): 120 near-identical enchants -> 13-14 distinct enchants per tool. Removed / merged enchants are
-#      refunded at their old price the next time the player joins (retired: at the bottom).
-version: 24
+# v24 (economy overhaul): 13-14 new enchants per tool with distinct mechanics.
+# v25: every pre-overhaul enchant is back as a CLASSIC enchant (classic: true, same id, name and tier, so players keep
+#      their levels), next to the new ones. Classic numbers were rebalanced for the new economy by
+#      sim/src/com/abyssalgens/sim/Classic.java (gradlew simulate --args="classic"): prestige gates moved onto the new
+#      ladder, level 1 costs 0.3x a prestige's Tokens at its gate, and each family's power was scaled so the whole
+#      family adds ~30 units per action at max (the old Token procs added 8,537). Only the 33 old ids that now have a
+#      new definition are refunded (migration.refund-ids at the bottom).
+#   OVERLOAD (classic): chance to roll every other proc once more (never itself, a jackpot or a timed effect).
+version: 25
 
 # No enchant's own cap can go over this (%).
 max-proc-chance: 25
@@ -109,6 +115,46 @@ pickaxe:
   - {id: abyssal_surge, name: "Abyssal Surge", tier: 5, kind: CHARGE, threshold: 100000, charge: 1, duration: 20, power: 5, proc-boost: 2, max: 100, cost: 1.0E+20, growth: 1.05, prestige: 400000,
      desc: "ULTIMATE. Mining charges the abyss; when full, every reward x5 and procs x2 for 20s.",
      milestones: [{level: 50, effect: DURATION, value: 10, name: "Deep Current"}, {level: 100, effect: POWER, value: 2, name: "Abyssal Ascension"}]}
+  # ---- Classic enchants (restored, rebalanced: sim/src/com/abyssalgens/sim/Classic.java) ----
+  - {id: coin_greed, name: "Token Magnet", tier: 1, kind: PROC_BONUS, reward: TOKENS, max: 1000, cost: 559, inc: 0.02, chance: 0.0025, cap: 2.5, power: 3.73, classic: true}
+  - {id: experienced, name: "Token Sense", tier: 1, kind: PROC_BONUS, reward: TOKENS, max: 1000, cost: 559, inc: 0.02, chance: 0.0025, cap: 2.5, power: 4.49, classic: true}
+  - {id: token_finder, name: "Token Finder", tier: 1, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 559, inc: 0.02, chance: 0.00125, cap: 2.5, power: 5.38, classic: true}
+  - {id: wisdom, name: "Token Wisdom", tier: 2, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 10200, inc: 0.02, chance: 0.00125, cap: 2.5, power: 7.75, prestige: 10, classic: true}
+  - {id: ruby_vein, name: "Gem Vein", tier: 2, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 26400, inc: 0.02, chance: 0.00125, cap: 2.5, power: 9.33, prestige: 15, classic: true}
+  - {id: token_vein, name: "Token Vein", tier: 2, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 270000, inc: 0.02, chance: 0.00125, cap: 2.5, power: 11.2, prestige: 33, classic: true}
+  - {id: blast, name: "Blast", tier: 2, kind: EXPLOSION, max: 500, cost: 908000, inc: 0.02, chance: 0.005, cap: 2.5, power: 3.63, prestige: 47, classic: true}
+  - {id: token_hoarder, name: "Token Hoarder", tier: 2, kind: PROC_BONUS, reward: TOKENS, max: 1000, cost: 1.50E+7, inc: 0.02, chance: 0.0025, cap: 2.5, power: 13.4, prestige: 99, classic: true}
+  - {id: ruby_root, name: "Crystal Roots", tier: 2, kind: PROC_BONUS, reward: SHARDS, max: 2000, cost: 1.50E+7, inc: 0.02, chance: 0.00125, cap: 2.5, power: 19.7, prestige: 99, desc: "Chance to hit a crystal vein full of Shards.", classic: true}
+  - {id: lucky_strike, name: "Lucky Strike", tier: 3, kind: PROC_BONUS, reward: TOKENS, max: 500, cost: 2.28E+8, inc: 0.02, chance: 0.005, cap: 2.5, power: 19.3, prestige: 210, classic: true}
+  - {id: merchants_eye, name: "Merchant's Eye", tier: 3, kind: PROC_BONUS, reward: TOKENS, max: 1000, cost: 9.71E+8, inc: 0.02, chance: 0.0025, cap: 2.5, power: 23.2, prestige: 310, classic: true}
+  - {id: detonate, name: "Detonate", tier: 3, kind: EXPLOSION, max: 500, cost: 3.15E+9, inc: 0.02, chance: 0.005, cap: 2.5, power: 13.3, prestige: 430, classic: true}
+  - {id: scholar, name: "Token Scholar", tier: 3, kind: PROC_BONUS, reward: TOKENS, max: 1000, cost: 1.26E+10, inc: 0.02, chance: 0.0025, cap: 2.5, power: 27.9, prestige: 630, classic: true}
+  - {id: token_geyser, name: "Token Geyser", tier: 3, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 5.42E+10, inc: 0.02, chance: 0.00125, cap: 2.5, power: 33.4, prestige: 940, classic: true}
+  - {id: tremor, name: "Tremor", tier: 3, kind: LAYER, max: 250, cost: 2.11E+11, inc: 0.02, chance: 0.01, cap: 2.5, power: 59.5, prestige: 1400, classic: true}
+  - {id: enlightenment, name: "Token Enlightenment", tier: 3, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 8.25E+11, inc: 0.02, chance: 0.00125, cap: 2.5, power: 40.2, prestige: 2100, classic: true}
+  - {id: abyssal_greed, name: "Abyssal Greed", tier: 3, kind: PROC_BONUS, reward: TOKENS, max: 1000, cost: 2.45E+12, inc: 0.02, chance: 0.0025, cap: 2.5, power: 48.1, prestige: 2900, classic: true}
+  - {id: gold_rush, name: "Shard Harvest", tier: 3, kind: PROC_BONUS, reward: SHARDS, max: 2000, cost: 8.25E+11, inc: 0.02, chance: 0.00125, cap: 2.5, power: 29.5, prestige: 2100, desc: "Chance to break open a big pile of Shards.", classic: true}
+  - {id: gem_sense, name: "Gem Sense", tier: 4, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 8.41E+12, inc: 0.02, chance: 0.00125, cap: 2.5, power: 57.8, prestige: 4200, classic: true}
+  - {id: mega_jackpot, name: "Mega Jackpot", tier: 4, kind: PROC_BONUS, reward: TOKENS, max: 500, cost: 2.75E+13, inc: 0.02, chance: 0.005, cap: 2.5, power: 69.3, prestige: 6000, classic: true}
+  - {id: sunken_treasure, name: "Sunken Treasure", tier: 4, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 1.02E+14, inc: 0.02, chance: 0.00125, cap: 2.5, power: 83.3, prestige: 8900, classic: true}
+  - {id: overload, name: "Overload", tier: 4, kind: OVERLOAD, max: 100, cost: 5.39E+14, inc: 0.05, chance: 0.025, cap: 2.5, prestige: 14000, classic: true}
+  - {id: depth_charge, name: "Depth Charge", tier: 4, kind: EXPLOSION, max: 500, cost: 1.72E+15, inc: 0.02, chance: 0.005, cap: 2.5, power: 99.2, prestige: 19000, classic: true}
+  - {id: sunken_merchant, name: "Sunken Merchant", tier: 4, kind: PROC_BONUS, reward: TOKENS, max: 1000, cost: 4.88E+15, inc: 0.02, chance: 0.0025, cap: 2.5, power: 99.8, prestige: 25000, classic: true}
+  - {id: token_tsunami, name: "Token Tsunami", tier: 4, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 3.52E+16, inc: 0.02, chance: 0.00125, cap: 2.5, power: 120, prestige: 41000, classic: true}
+  - {id: deep_scholar, name: "Deep Token Scholar", tier: 4, kind: PROC_BONUS, reward: TOKENS, max: 1000, cost: 1.27E+17, inc: 0.02, chance: 0.0025, cap: 2.5, power: 144, prestige: 56000, classic: true}
+  - {id: sage, name: "Prism Bloom", tier: 4, kind: PROC_BONUS, reward: SHARDS, max: 2000, cost: 8.41E+12, inc: 0.02, chance: 0.00125, cap: 2.5, power: 44.3, prestige: 4200, desc: "Chance for ore to split into prisms of Shards.", classic: true}
+  - {id: credit_surge, name: "Credit Surge", tier: 5, kind: PROC_BONUS, reward: CREDITS, max: 500, cost: 8.51E+17, inc: 0.02, chance: 2.0E-5, cap: 0.01, power: 1, flat: true, prestige: 89000, desc: "Very rarely finds 1-10 Credits (1 in 10,000 at max level).", classic: true}
+  - {id: seismic_collapse, name: "Seismic Collapse", tier: 5, kind: LAYER, max: 250, cost: 3.00E+18, inc: 0.02, chance: 0.01, cap: 2.5, power: 541, prestige: 120000, classic: true}
+  - {id: leviathans_greed, name: "Leviathan's Greed", tier: 5, kind: PROC_BONUS, reward: TOKENS, max: 1000, cost: 2.16E+19, inc: 0.02, chance: 0.0025, cap: 2.5, power: 172, prestige: 190000, classic: true}
+  - {id: riptide_overload, name: "Riptide Overload", tier: 5, kind: OVERLOAD, max: 100, cost: 9.73E+19, inc: 0.05, chance: 0.025, cap: 2.5, prestige: 270000, classic: true}
+  - {id: poseidons_fortune, name: "Poseidon's Fortune", tier: 5, kind: PROC_BONUS, reward: TOKENS, max: 500, cost: 4.76E+20, inc: 0.02, chance: 0.005, cap: 2.5, power: 207, prestige: 390000, classic: true}
+  - {id: krakens_wrath, name: "Kraken's Wrath", tier: 5, kind: EXPLOSION, max: 500, cost: 1.07E+22, inc: 0.02, chance: 0.005, cap: 2.5, power: 484, prestige: 800000, classic: true}
+  - {id: ancient_knowledge, name: "Shard Storm", tier: 5, kind: PROC_BONUS, reward: SHARDS, max: 2000, cost: 3.00E+18, inc: 0.02, chance: 0.00125, cap: 2.5, power: 66.5, prestige: 120000, desc: "Chance for a storm of Shards to rain down.", classic: true}
+  - {id: pickaxe_rare_keys, name: "Rare Key Finder", tier: 2, kind: KEY_FINDER, key: rare, max: 500, cost: 15300, inc: 0.05, chance: 5.0E-4, cap: 0.25, power: 1, prestige: 12, classic: true}
+  - {id: pickaxe_epic_keys, name: "Epic Key Finder", tier: 3, kind: KEY_FINDER, key: epic, max: 500, cost: 2.28E+8, inc: 0.05, chance: 2.5E-4, cap: 0.125, power: 1, prestige: 210, classic: true}
+  - {id: pickaxe_legendary_keys, name: "Legendary Key Finder", tier: 4, kind: KEY_FINDER, key: legendary, max: 500, cost: 8.41E+12, inc: 0.05, chance: 1.25E-4, cap: 0.0625, power: 1, prestige: 4200, classic: true}
+  - {id: pickaxe_abyssal_keys, name: "Abyssal Key Finder", tier: 5, kind: KEY_FINDER, key: abyssal, max: 500, cost: 8.51E+17, inc: 0.05, chance: 6.0E-5, cap: 0.03, power: 1, prestige: 89000, classic: true}
+  # ---- end of classic enchants ----
 
 hoe:
   # ---- Tier 1 ----
@@ -149,6 +195,39 @@ hoe:
   - {id: demeters_gift, name: "Harvest Festival", tier: 5, kind: CHARGE, threshold: 120000, charge: 1, duration: 25, power: 4, proc-boost: 3, max: 100, cost: 1.0E+20, growth: 1.05, prestige: 450000,
      desc: "ULTIMATE. When the festival starts: XP x4 and every proc x3 as likely for 25s.",
      milestones: [{level: 50, effect: DURATION, value: 10, name: "Long Summer"}, {level: 100, effect: POWER, value: 2, name: "Demeter's Gift"}]}
+  # ---- Classic enchants (restored, rebalanced: sim/src/com/abyssalgens/sim/Classic.java) ----
+  - {id: token_harvest, name: "Harvest Wisdom", tier: 1, kind: PROC_BONUS, reward: XP, max: 1000, cost: 559, inc: 0.02, chance: 0.0025, cap: 2.5, power: 1.82, classic: true}
+  - {id: market_value, name: "Growth Spurt", tier: 1, kind: PROC_BONUS, reward: XP, max: 1000, cost: 559, inc: 0.02, chance: 0.0025, cap: 2.5, power: 2.28, classic: true}
+  - {id: token_seed, name: "Wisdom Seed", tier: 1, kind: PROC_BONUS, reward: XP, max: 2000, cost: 559, inc: 0.02, chance: 0.00125, cap: 2.5, power: 2.89, classic: true}
+  - {id: lucky_harvest, name: "Lucky Harvest", tier: 1, kind: PROC_BONUS, reward: XP, max: 500, cost: 559, inc: 0.02, chance: 0.005, cap: 2.5, power: 4.56, classic: true}
+  - {id: coin_crop, name: "Knowledge Crop", tier: 2, kind: PROC_BONUS, reward: XP, max: 2000, cost: 10200, inc: 0.02, chance: 0.00125, cap: 2.5, power: 5.63, prestige: 10, classic: true}
+  - {id: scythe, name: "Scythe", tier: 2, kind: EXPLOSION, max: 500, cost: 270000, inc: 0.02, chance: 0.005, cap: 2.5, power: 5.2, prestige: 33, classic: true}
+  - {id: plow, name: "Plow", tier: 2, kind: LAYER, max: 250, cost: 908000, inc: 0.02, chance: 0.01, cap: 2.5, power: 88.9, prestige: 47, classic: true}
+  - {id: token_roots, name: "Token Roots", tier: 2, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 1.50E+7, inc: 0.02, chance: 0.00125, cap: 2.5, power: 12.7, prestige: 99, desc: "Chance to pull up roots full of Tokens (4/10 of mining).", classic: true}
+  - {id: enlightened_harvest, name: "Enlightened Harvest", tier: 2, kind: PROC_BONUS, reward: XP, max: 2000, cost: 6.63E+7, inc: 0.02, chance: 0.00125, cap: 2.5, power: 13.7, prestige: 150, classic: true}
+  - {id: farmers_market, name: "Farmer's Insight", tier: 3, kind: PROC_BONUS, reward: XP, max: 1000, cost: 9.71E+8, inc: 0.02, chance: 0.0025, cap: 2.5, power: 21.3, prestige: 310, classic: true}
+  - {id: token_crop, name: "Sage Crop", tier: 3, kind: PROC_BONUS, reward: XP, max: 1000, cost: 3.15E+9, inc: 0.02, chance: 0.0025, cap: 2.5, power: 26.6, prestige: 430, classic: true}
+  - {id: reaper, name: "Reaper", tier: 3, kind: EXPLOSION, max: 500, cost: 1.26E+10, inc: 0.02, chance: 0.005, cap: 2.5, power: 24.6, prestige: 630, classic: true}
+  - {id: token_sprout, name: "Scholar Sprout", tier: 3, kind: PROC_BONUS, reward: XP, max: 2000, cost: 5.42E+10, inc: 0.02, chance: 0.00125, cap: 2.5, power: 41.8, prestige: 940, classic: true}
+  - {id: tractor, name: "Tractor", tier: 3, kind: LAYER, max: 250, cost: 2.11E+11, inc: 0.02, chance: 0.01, cap: 2.5, power: 511, prestige: 1400, classic: true}
+  - {id: token_orchard, name: "Token Orchard", tier: 3, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 8.25E+11, inc: 0.02, chance: 0.00125, cap: 2.5, power: 37.8, prestige: 2100, desc: "Chance to shake a tree of Tokens loose (4/10 of mining).", classic: true}
+  - {id: token_blossom, name: "Token Blossom", tier: 4, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 8.41E+12, inc: 0.02, chance: 0.00125, cap: 2.5, power: 54.4, prestige: 4200, desc: "Chance for crops to bloom into Tokens (4/10 of mining).", classic: true}
+  - {id: cash_crop, name: "Ripe Wisdom", tier: 4, kind: PROC_BONUS, reward: XP, max: 1000, cost: 1.02E+14, inc: 0.02, chance: 0.0025, cap: 2.5, power: 106, prestige: 8900, classic: true}
+  - {id: overgrowth, name: "Overgrowth", tier: 4, kind: OVERLOAD, max: 100, cost: 5.39E+14, inc: 0.05, chance: 0.025, cap: 2.5, prestige: 14000, classic: true}
+  - {id: crimson_bloom, name: "Crimson Bloom", tier: 4, kind: PROC_BONUS, reward: XP, max: 2000, cost: 1.72E+15, inc: 0.02, chance: 0.00125, cap: 2.5, power: 129, prestige: 19000, classic: true}
+  - {id: whirlwind, name: "Whirlwind", tier: 4, kind: EXPLOSION, max: 500, cost: 4.88E+15, inc: 0.02, chance: 0.005, cap: 2.5, power: 117, prestige: 25000, classic: true}
+  - {id: token_bloom, name: "Wisdom Bloom", tier: 4, kind: PROC_BONUS, reward: XP, max: 2000, cost: 3.52E+16, inc: 0.02, chance: 0.00125, cap: 2.5, power: 198, prestige: 41000, classic: true}
+  - {id: golden_field, name: "Golden Field", tier: 4, kind: PROC_BONUS, reward: XP, max: 1000, cost: 1.27E+17, inc: 0.02, chance: 0.0025, cap: 2.5, power: 251, prestige: 56000, classic: true}
+  - {id: credit_grove, name: "Credit Grove", tier: 5, kind: PROC_BONUS, reward: CREDITS, max: 500, cost: 8.51E+17, inc: 0.02, chance: 2.0E-5, cap: 0.01, power: 1, flat: true, prestige: 89000, desc: "Very rarely finds 1-10 Credits (1 in 10,000 at max level).", classic: true}
+  - {id: token_rain, name: "Token Rain", tier: 5, kind: PROC_BONUS, reward: TOKENS, max: 2000, cost: 3.00E+18, inc: 0.02, chance: 0.00125, cap: 2.5, power: 135, prestige: 120000, desc: "Chance for Tokens to rain on your field (4/10 of mining).", classic: true}
+  - {id: gaias_blessing, name: "Gaia's Blessing", tier: 5, kind: PROC_BONUS, reward: XP, max: 1000, cost: 9.73E+19, inc: 0.02, chance: 0.0025, cap: 2.5, power: 395, prestige: 270000, classic: true}
+  - {id: wild_growth, name: "Wild Growth", tier: 5, kind: OVERLOAD, max: 100, cost: 4.76E+20, inc: 0.05, chance: 0.025, cap: 2.5, prestige: 390000, classic: true}
+  - {id: monsoon, name: "Monsoon", tier: 5, kind: EXPLOSION, max: 500, cost: 1.07E+22, inc: 0.02, chance: 0.005, cap: 2.5, power: 453, prestige: 800000, classic: true}
+  - {id: hoe_rare_keys, name: "Rare Key Finder", tier: 2, kind: KEY_FINDER, key: rare, max: 500, cost: 15300, inc: 0.05, chance: 5.0E-4, cap: 0.25, power: 1, prestige: 12, classic: true}
+  - {id: hoe_epic_keys, name: "Epic Key Finder", tier: 3, kind: KEY_FINDER, key: epic, max: 500, cost: 2.28E+8, inc: 0.05, chance: 2.5E-4, cap: 0.125, power: 1, prestige: 210, classic: true}
+  - {id: hoe_legendary_keys, name: "Legendary Key Finder", tier: 4, kind: KEY_FINDER, key: legendary, max: 500, cost: 8.41E+12, inc: 0.05, chance: 1.25E-4, cap: 0.0625, power: 1, prestige: 4200, classic: true}
+  - {id: hoe_abyssal_keys, name: "Abyssal Key Finder", tier: 5, kind: KEY_FINDER, key: abyssal, max: 500, cost: 8.51E+17, inc: 0.05, chance: 6.0E-5, cap: 0.03, power: 1, prestige: 89000, classic: true}
+  # ---- end of classic enchants ----
 
 rod:
   # ---- Tier 1 ----
@@ -189,13 +268,82 @@ rod:
   - {id: leviathans_call, name: "Leviathan's Call", tier: 5, kind: CHARGE, threshold: 3000, charge: 1, duration: 30, power: 5, proc-boost: 2, max: 100, cost: 1.0E+20, growth: 1.05, prestige: 500000,
      desc: "ULTIMATE. Catches call the Leviathan: Pearls x5 and procs x2 for 30s.",
      milestones: [{level: 50, effect: DURATION, value: 15, name: "Rising Tide"}, {level: 100, effect: POWER, value: 2, name: "Leviathan Wakes"}]}
+  # ---- Classic enchants (restored, rebalanced: sim/src/com/abyssalgens/sim/Classic.java) ----
+  - {id: chum, name: "Chum", tier: 1, kind: LURE, max: 20, cost: 559, inc: 0.2, value: 0.5, classic: true}
+  - {id: token_lure, name: "Pearl Lure", tier: 1, kind: PROC_BONUS, reward: PEARLS, max: 1000, cost: 559, inc: 0.02, chance: 0.0025, cap: 2.5, power: 0.966, classic: true}
+  - {id: fishmonger, name: "Fishmonger", tier: 1, kind: PROC_BONUS, reward: PEARLS, max: 1000, cost: 559, inc: 0.02, chance: 0.0025, cap: 2.5, power: 1.21, classic: true}
+  - {id: ruby_finder, name: "Pearl Finder", tier: 1, kind: PROC_BONUS, reward: PEARLS, max: 2000, cost: 559, inc: 0.02, chance: 0.00125, cap: 2.5, power: 1.53, classic: true}
+  - {id: anglers_wisdom, name: "Angler's Wisdom", tier: 2, kind: PROC_BONUS, reward: PEARLS, max: 1000, cost: 26400, inc: 0.02, chance: 0.0025, cap: 2.5, power: 2.98, prestige: 15, classic: true}
+  - {id: token_catch, name: "Pearl Catch", tier: 2, kind: PROC_BONUS, reward: PEARLS, max: 2000, cost: 75900, inc: 0.02, chance: 0.00125, cap: 2.5, power: 3.74, prestige: 22, classic: true}
+  - {id: wisdom_pearl, name: "Wisdom Pearl", tier: 2, kind: PROC_BONUS, reward: PEARLS, max: 2000, cost: 908000, inc: 0.02, chance: 0.00125, cap: 2.5, power: 6.04, prestige: 47, classic: true}
+  - {id: quick_bite, name: "Quick Bite", tier: 2, kind: LURE, max: 50, cost: 1.50E+7, inc: 0.1, value: 0.5, prestige: 99, classic: true}
+  - {id: crimson_tide, name: "Violet Tide", tier: 2, kind: PROC_BONUS, reward: PEARLS, max: 1000, cost: 6.63E+7, inc: 0.02, chance: 0.0025, cap: 2.5, power: 7.24, prestige: 150, classic: true}
+  - {id: golden_catch, name: "Golden Catch", tier: 3, kind: PROC_BONUS, reward: PEARLS, max: 500, cost: 2.28E+8, inc: 0.02, chance: 0.005, cap: 2.5, power: 9.26, prestige: 210, classic: true}
+  - {id: ruby_geyser, name: "Pearl Geyser", tier: 3, kind: PROC_BONUS, reward: PEARLS, max: 2000, cost: 3.15E+9, inc: 0.02, chance: 0.00125, cap: 2.5, power: 14.1, prestige: 430, classic: true}
+  - {id: market_fresh, name: "Market Fresh", tier: 3, kind: PROC_BONUS, reward: PEARLS, max: 1000, cost: 1.26E+10, inc: 0.02, chance: 0.0025, cap: 2.5, power: 17.7, prestige: 630, classic: true}
+  - {id: token_current, name: "Pearl Current", tier: 3, kind: PROC_BONUS, reward: PEARLS, max: 1000, cost: 5.42E+10, inc: 0.02, chance: 0.0025, cap: 2.5, power: 22.1, prestige: 940, classic: true}
+  - {id: deep_knowledge, name: "Deep Knowledge", tier: 3, kind: PROC_BONUS, reward: PEARLS, max: 1000, cost: 2.11E+11, inc: 0.02, chance: 0.0025, cap: 2.5, power: 27.8, prestige: 1400, classic: true}
+  - {id: token_whirlpool, name: "Pearl Whirlpool", tier: 3, kind: PROC_BONUS, reward: PEARLS, max: 2000, cost: 2.45E+12, inc: 0.02, chance: 0.00125, cap: 2.5, power: 35, prestige: 2900, classic: true}
+  - {id: ruby_reef, name: "Pearl Reef", tier: 4, kind: PROC_BONUS, reward: PEARLS, max: 1000, cost: 8.41E+12, inc: 0.02, chance: 0.0025, cap: 2.5, power: 44.3, prestige: 4200, classic: true}
+  - {id: legendary_catch, name: "Legendary Catch", tier: 4, kind: PROC_BONUS, reward: PEARLS, max: 500, cost: 1.02E+14, inc: 0.02, chance: 0.005, cap: 2.5, power: 68.4, prestige: 8900, classic: true}
+  - {id: trawler, name: "Trawler", tier: 4, kind: MULTI_CATCH, max: 500, cost: 5.39E+14, inc: 0.02, chance: 0.005, cap: 2.5, power: 58.6, prestige: 14000, classic: true}
+  - {id: ruby_tsunami, name: "Pearl Tsunami", tier: 4, kind: PROC_BONUS, reward: PEARLS, max: 2000, cost: 4.88E+15, inc: 0.02, chance: 0.00125, cap: 2.5, power: 105, prestige: 25000, classic: true}
+  - {id: sage_of_the_sea, name: "Sage of the Sea", tier: 4, kind: PROC_BONUS, reward: PEARLS, max: 2000, cost: 3.52E+16, inc: 0.02, chance: 0.00125, cap: 2.5, power: 133, prestige: 41000, classic: true}
+  - {id: credit_trench, name: "Credit Trench", tier: 4, kind: PROC_BONUS, reward: CREDITS, max: 500, cost: 1.27E+17, inc: 0.02, chance: 2.0E-5, cap: 0.01, power: 1, flat: true, prestige: 56000, desc: "Very rarely finds 1-10 Credits (1 in 10,000 at max level).", classic: true}
+  - {id: abyssal_call, name: "Abyssal Call", tier: 5, kind: LURE, max: 50, cost: 8.51E+17, inc: 0.1, value: 0.5, prestige: 89000, classic: true}
+  - {id: leviathans_hoard, name: "Leviathan's Hoard", tier: 5, kind: PROC_BONUS, reward: PEARLS, max: 1000, cost: 3.00E+18, inc: 0.02, chance: 0.0025, cap: 2.5, power: 165, prestige: 120000, classic: true}
+  - {id: riptide, name: "Riptide", tier: 5, kind: OVERLOAD, max: 100, cost: 2.16E+19, inc: 0.05, chance: 0.025, cap: 2.5, prestige: 190000, classic: true}
+  - {id: poseidons_blessing, name: "Poseidon's Blessing", tier: 5, kind: PROC_BONUS, reward: PEARLS, max: 500, cost: 9.73E+19, inc: 0.02, chance: 0.005, cap: 2.5, power: 209, prestige: 270000, classic: true}
+  - {id: krakens_grasp, name: "Kraken's Grasp", tier: 5, kind: MULTI_CATCH, max: 500, cost: 2.66E+21, inc: 0.02, chance: 0.005, cap: 2.5, power: 181, prestige: 580000, classic: true}
+  - {id: heart_of_the_sea, name: "Heart of the Sea", tier: 5, kind: PROC_BONUS, reward: PEARLS, max: 2000, cost: 1.07E+22, inc: 0.02, chance: 0.00125, cap: 2.5, power: 326, prestige: 800000, classic: true}
+  - {id: rod_rare_keys, name: "Rare Key Finder", tier: 2, kind: KEY_FINDER, key: rare, max: 500, cost: 15300, inc: 0.05, chance: 5.0E-4, cap: 0.25, power: 1, prestige: 12, classic: true}
+  - {id: rod_epic_keys, name: "Epic Key Finder", tier: 3, kind: KEY_FINDER, key: epic, max: 500, cost: 2.28E+8, inc: 0.05, chance: 2.5E-4, cap: 0.125, power: 1, prestige: 210, classic: true}
+  - {id: rod_legendary_keys, name: "Legendary Key Finder", tier: 4, kind: KEY_FINDER, key: legendary, max: 500, cost: 8.41E+12, inc: 0.05, chance: 1.25E-4, cap: 0.0625, power: 1, prestige: 4200, classic: true}
+  - {id: rod_abyssal_keys, name: "Abyssal Key Finder", tier: 5, kind: KEY_FINDER, key: abyssal, max: 500, cost: 8.51E+17, inc: 0.05, chance: 6.0E-5, cap: 0.03, power: 1, prestige: 89000, classic: true}
+  # ---- end of classic enchants ----
 
 # Economy overhaul migration (players data version < 24): EVERY enchant level and enchant-prestige star a player bought
 # under the old enchant list is refunded in Tokens at the OLD price below (old formula: cost x levels + cost x inc x
 # levels(levels-1)/2, prestige N = full cost x 4^N), then cleared, so nobody keeps a level whose mechanic changed and
 # nobody loses what they paid. Runs once per player on join. Never remove entries.
 migration:
-  version: 24
+  version: 25
+  # only these enchants are refunded and cleared (their id now has a new definition); every other old
+  # enchant came back as a classic enchant and players keep its levels
+  refund-ids:
+    - token_greed
+    - explosive
+    - jackpot
+    - wisdom_sprout
+    - credit_finder
+    - shockwave
+    - treasure_hunter
+    - momentum_pickaxe
+    - pickaxe_common_keys
+    - green_thumb
+    - token_seedling
+    - sweep
+    - credit_seed
+    - fertilizer
+    - momentum_hoe
+    - golden_harvest
+    - bountiful
+    - harvest_moon
+    - combine_harvester
+    - demeters_gift
+    - hoe_common_keys
+    - lure
+    - ruby_greed
+    - double_hook
+    - lucky_catch
+    - sunken_chest
+    - credit_pearl
+    - momentum_rod
+    - net_cast
+    - siren_song
+    - pirates_booty
+    - feeding_frenzy
+    - rod_common_keys
   old-prices:
     - {id: abyssal_call, cost: 110000000000000, inc: 0.1, max: 50}
     - {id: abyssal_greed, cost: 44000000000, inc: 0.02, max: 1000}

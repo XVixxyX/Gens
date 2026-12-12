@@ -19,7 +19,7 @@ import java.util.Map;
 public final class EnchantRegistry {
 
     public static final int TIERS = 5;
-    public static final int PER_TIER = 10;
+    public static final int PER_TIER = 14;
     /** The "Keys" tab: Key Finder enchants live here (tier 6). */
     public static final int KEYS_TIER = 6;
 
@@ -35,6 +35,8 @@ public final class EnchantRegistry {
     /** Economy overhaul: old enchant prices (id -> {cost, inc}) for the one-time v24 refund. */
     private final Map<String, double[]> oldPrices = new HashMap<>();
     private int migrationVersion = 0;
+    /** Ids refunded by the migration (their id has a new definition). Empty = refund every old enchant. */
+    private final java.util.Set<String> refundIds = new java.util.HashSet<>();
     private org.bukkit.configuration.ConfigurationSection feedback;
 
     public EnchantRegistry(AbyssalGens plugin) {
@@ -53,6 +55,8 @@ public final class EnchantRegistry {
         feedback = enchantYaml.getConfigurationSection("feedback");
         oldPrices.clear();
         migrationVersion = enchantYaml.getInt("migration.version", 0);
+        refundIds.clear();
+        refundIds.addAll(enchantYaml.getStringList("migration.refund-ids"));
         for (Map<?, ?> m : enchantYaml.getMapList("migration.old-prices")) {
             String oid = str(m, "id", null);
             if (oid != null) oldPrices.put(oid, new double[]{num(m, "cost", 0), num(m, "inc", 0.02), num(m, "max", 1000)});
@@ -119,26 +123,33 @@ public final class EnchantRegistry {
     }
 
     /**
-     * Economy overhaul (enchants.yml migration.version, v24): the enchant list was rebuilt and most mechanics changed,
-     * so EVERY enchant level and enchant-prestige star bought before is refunded at the price the player paid (the old
-     * arithmetic formula from migration.old-prices) and cleared. Runs once per player. Returns the Tokens refunded
-     * (0 if there was nothing to refund, -1 if the player was already migrated).
+     * Economy overhaul (enchants.yml migration.version): the old enchant ids that now have a NEW definition
+     * (migration.refund-ids) are refunded at the price the player paid (the old arithmetic formula from
+     * migration.old-prices, stars at 4^N x the full cost) and cleared. Every other old enchant came back as a
+     * "classic" enchant with the same id (v25), so its levels and stars are kept. An empty refund-ids list refunds
+     * every old enchant (the v24 behaviour). Runs once per player. Returns the Tokens refunded (0 if there was nothing
+     * to refund, -1 if the player was already migrated).
      */
     public double migrateEconomy(com.abyssalgens.data.PlayerData data) {
         if (migrationVersion <= 0 || data.economyVersion() >= migrationVersion) return -1;
         double refund = 0;
-        for (Map.Entry<String, Integer> e : new HashMap<>(data.enchants()).entrySet()) {
-            double[] old = oldPrices.get(e.getKey());
-            int level = e.getValue();
+        // every id with levels or prestige stars (a prestiged enchant can be back at level 0)
+        java.util.Set<String> ids = new java.util.HashSet<>(data.enchants().keySet());
+        ids.addAll(data.enchantPrestiges().keySet());
+        for (String id : ids) {
+            boolean kept = !refundIds.isEmpty() && !refundIds.contains(id) && enchantById.containsKey(id);
+            if (kept) continue;
+            double[] old = oldPrices.get(id);
+            int level = data.enchant(id);
             if (old != null && level > 0) refund += oldCost(old, 0, level);
-            int stars = data.enchantPrestige(e.getKey());
+            int stars = data.enchantPrestige(id);
             if (old != null && stars > 0) {
                 double full = oldCost(old, 0, (int) old[2]);
                 for (int s = 1; s <= Math.min(5, stars); s++) refund += full * Math.pow(4, s);
             }
-            data.enchant(e.getKey(), 0);
+            data.enchant(id, 0);
+            data.enchantPrestige(id, 0);
         }
-        for (String id : new ArrayList<>(data.enchantPrestiges().keySet())) data.enchantPrestige(id, 0);
         data.economyVersion(migrationVersion);
         refund = com.abyssalgens.economy.Num.amount(refund);
         // set(), not add(): a refund isn't "earned" (island top)
