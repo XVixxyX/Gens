@@ -28,7 +28,7 @@ public final class CurveConfig {
 
     /** Default shape if gameplay.yml has no curve (the shipped values). */
     public static final double[] DEFAULT_KNOTS = {0, 100, 300, 1000, 3000, 10000, 30000, 100000, 300000, 1000000};
-    public static final double[] DEFAULT_POWERS = {4.35, 3.89, 3.70, 3.39, 3.33, 3.80, 4.11, 4.29, 4.33, 4.33};
+    public static final double[] DEFAULT_POWERS = {4.25, 4.79, 4.10, 3.91, 3.85, 3.82, 3.89, 4.07, 4.11, 4.11};
 
     public static PrestigeCurve parse(ConfigurationSection prestige) {
         int levels = prestige == null ? 25 : prestige.getInt("levels-per-prestige", 25);
