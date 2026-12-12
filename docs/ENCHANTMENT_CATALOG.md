@@ -66,10 +66,10 @@ multiplying enchant (not on Credit finders, Key Finders, Lure, Luck, Momentum or
 * **Rare Bait** — the rod's identity: luck changes *which* fish you catch, worth up to ~x2 Pearls.
 
 No single enchant is optimal at every stage: the simulator's ROI-driven players buy Greed and Explosive first and add
-each new tier as it unlocks; by the end of the season the median competitive player has bought 35 of the 40 enchants
-(it skips the three Credit enchants, the rod Key Finder and Sunken Chest, and the regular player skips the ultimates
-it never unlocks) — see the enchant table in `docs/ECONOMY_SIMULATION.md`. A weakness found there: by day 14 most
-enchants are maxed with 5 prestige stars, so enchant prestige (4^N x the level cost) is a weak late-season sink.
+each new tier as it unlocks; by the end of the season the median competitive player has bought 127 of the 140 enchants
+(classic and new; regular 124) and has 5 prestige stars on 64 of them — see the enchant table in
+`sim/results/new/summary.md`. A weakness found there: by day 14 many enchants are maxed with 5 prestige stars, so
+enchant prestige (4^N x the level cost) is a weak late-season sink.
 
 ## Every enchant
 
@@ -91,6 +91,44 @@ enchants are maxed with 5 prestige stars, so enchant prestige (4^N x the level c
 | 3 | **Treasure Hunter** `treasure_hunter` | DISCOVERY | P20K | 200 | 25.74T | 2% | 240 x your pearls per action | +4.8 pearls units |
 | 4 | **Demolition Expert** `demolition` | AMPLIFY | P80K | 300 | 1.9Qi | - | +675% destruction | x7.75 on that family |
 | 5 | **Abyssal Surge** `abyssal_surge` | CHARGE | P400K | 100 | 261Sx | - | x10 rewards, procs x2 for 30s every 1K active actions | up 23% (active) → x3.08 average |
+| 1 | **Token Magnet** `coin_greed` | PROC_BONUS | P0 | 1000 | 6.14M | 2.5% | +3.73 / +3.73 tokens units | +0.0933 units |
+| 1 | **Token Sense** `experienced` | PROC_BONUS | P0 | 1000 | 6.14M | 2.5% | +4.49 / +4.49 tokens units | +0.112 units |
+| 1 | **Token Finder** `token_finder` | PROC_BONUS | P0 | 2000 | 23.47M | 2.5% | +5.38 / +5.38 tokens units | +0.135 units |
+| 2 | **Token Wisdom** `wisdom` | PROC_BONUS | P10 | 2000 | 428.2M | 2.5% | +7.75 / +7.75 tokens units | +0.194 units |
+| 2 | **Gem Vein** `ruby_vein` | PROC_BONUS | P15 | 2000 | 1.11B | 2.5% | +9.33 / +9.33 tokens units | +0.233 units |
+| 2 | **Token Vein** `token_vein` | PROC_BONUS | P33 | 2000 | 11.33B | 2.5% | +11.2 / +11.2 tokens units | +0.28 units |
+| 2 | **Blast** `blast` | EXPLOSION | P47 | 500 | 2.72B | 2.5% | radius 0 (1 blocks) / radius 0 (1) x1 | +0.0908 units |
+| 2 | **Token Hoarder** `token_hoarder` | PROC_BONUS | P99 | 1000 | 164.85B | 2.5% | +13.4 / +13.4 tokens units | +0.335 units |
+| 2 | **Crystal Roots** `ruby_root` | PROC_BONUS | P99 | 2000 | 629.7B | 2.5% | +19.7 / +19.7 shards units | +0.493 units |
+| 3 | **Lucky Strike** `lucky_strike` | PROC_BONUS | P210 | 500 | 682.86B | 2.5% | +19.3 / +19.3 tokens units | +0.483 units |
+| 3 | **Merchant's Eye** `merchants_eye` | PROC_BONUS | P310 | 1000 | 10.67T | 2.5% | +23.2 / +23.2 tokens units | +0.58 units |
+| 3 | **Detonate** `detonate` | EXPLOSION | P430 | 500 | 9.43T | 2.5% | radius 0 (1 blocks) / radius 0 (1) x1 | +0.333 units |
+| 3 | **Token Scholar** `scholar` | PROC_BONUS | P630 | 1000 | 138.47T | 2.5% | +27.9 / +27.9 tokens units | +0.698 units |
+| 3 | **Token Geyser** `token_geyser` | PROC_BONUS | P940 | 2000 | 2.28Qa | 2.5% | +33.4 / +33.4 tokens units | +0.835 units |
+| 3 | **Tremor** `tremor` | LAYER | P1.4K | 250 | 184.1T | 2.5% | 59.5 / 59.5 blocks | +1.49 units |
+| 3 | **Token Enlightenment** `enlightenment` | PROC_BONUS | P2.1K | 2000 | 34.63Qa | 2.5% | +40.2 / +40.2 tokens units | +1.01 units |
+| 3 | **Abyssal Greed** `abyssal_greed` | PROC_BONUS | P2.9K | 1000 | 26.93Qa | 2.5% | +48.1 / +48.1 tokens units | +1.2 units |
+| 3 | **Shard Harvest** `gold_rush` | PROC_BONUS | P2.1K | 2000 | 34.63Qa | 2.5% | +29.5 / +29.5 shards units | +0.738 units |
+| 4 | **Gem Sense** `gem_sense` | PROC_BONUS | P4.2K | 2000 | 353.05Qa | 2.5% | +57.8 / +57.8 tokens units | +1.45 units |
+| 4 | **Mega Jackpot** `mega_jackpot` | PROC_BONUS | P6K | 500 | 82.36Qa | 2.5% | +69.3 / +69.3 tokens units | +1.73 units |
+| 4 | **Sunken Treasure** `sunken_treasure` | PROC_BONUS | P8.9K | 2000 | 4.28Qi | 2.5% | +83.3 / +83.3 tokens units | +2.08 units |
+| 4 | **Overload** `overload` | OVERLOAD | P14K | 100 | 187.3Qa | 2.5% |  |  |
+| 4 | **Depth Charge** `depth_charge` | EXPLOSION | P19K | 500 | 5.15Qi | 2.5% | radius 0 (1 blocks) / radius 0 (1) x1 | +2.48 units |
+| 4 | **Sunken Merchant** `sunken_merchant` | PROC_BONUS | P25K | 1000 | 53.63Qi | 2.5% | +99.8 / +99.8 tokens units | +2.5 units |
+| 4 | **Token Tsunami** `token_tsunami` | PROC_BONUS | P41K | 2000 | 1.48Sx | 2.5% | +120 / +120 tokens units | +3 units |
+| 4 | **Deep Token Scholar** `deep_scholar` | PROC_BONUS | P56K | 1000 | 1.4Sx | 2.5% | +144 / +144 tokens units | +3.6 units |
+| 4 | **Prism Bloom** `sage` | PROC_BONUS | P4.2K | 2000 | 353.05Qa | 2.5% | +44.3 / +44.3 shards units | +1.11 units |
+| 5 | **Credit Surge** `credit_surge` | PROC_BONUS | P89K | 500 | 2.55Sx | 0.01% | +1 / +1 credits units | 0.00055 Credits |
+| 5 | **Seismic Collapse** `seismic_collapse` | LAYER | P120K | 250 | 2.62Sx | 2.5% | 541 / 541 blocks | +13.5 units |
+| 5 | **Leviathan's Greed** `leviathans_greed` | PROC_BONUS | P190K | 1000 | 237.38Sx | 2.5% | +172 / +172 tokens units | +4.3 units |
+| 5 | **Riptide Overload** `riptide_overload` | OVERLOAD | P270K | 100 | 33.81Sx | 2.5% |  |  |
+| 5 | **Poseidon's Fortune** `poseidons_fortune` | PROC_BONUS | P390K | 500 | 1.43Sp | 2.5% | +207 / +207 tokens units | +5.18 units |
+| 5 | **Kraken's Wrath** `krakens_wrath` | EXPLOSION | P800K | 500 | 32.05Sp | 2.5% | radius 0 (1 blocks) / radius 0 (1) x1 | +12.1 units |
+| 5 | **Shard Storm** `ancient_knowledge` | PROC_BONUS | P120K | 2000 | 125.94Sx | 2.5% | +66.5 / +66.5 shards units | +1.66 units |
+| 2 | **Rare Key Finder** `pickaxe_rare_keys` | KEY_FINDER | P12 | 500 | 103.08M | 0.25% | 1 key, better keys unlock at levels | 90 keys / active hour |
+| 3 | **Epic Key Finder** `pickaxe_epic_keys` | KEY_FINDER | P210 | 500 | 1.54T | 0.125% | 1 key, better keys unlock at levels | 45 keys / active hour |
+| 4 | **Legendary Key Finder** `pickaxe_legendary_keys` | KEY_FINDER | P4.2K | 500 | 56.66Qa | 0.0625% | 1 key, better keys unlock at levels | 22.5 keys / active hour |
+| 5 | **Abyssal Key Finder** `pickaxe_abyssal_keys` | KEY_FINDER | P89K | 500 | 5.73Sx | 0.03% | 1 key, better keys unlock at levels | 10.8 keys / active hour |
 
 ### Hoe
 
@@ -109,6 +147,37 @@ enchants are maxed with 5 prestige stars, so enchant prestige (4^N x the level c
 | 3 | **Seed Pouch** `seed_pouch` | DISCOVERY | P20K | 200 | 20.59T | 2% | 15 x your shards per action | +0.3 shards units |
 | 4 | **Combine Harvester** `combine_harvester` | LAYER | P100K | 200 | 257.42Qa | 0.4% | 600 / 1.8K blocks | +7.2 units |
 | 5 | **Harvest Festival** `demeters_gift` | CHARGE | P450K | 100 | 261Sx | - | x8 rewards, procs x3 for 35s every 1.2K active actions | up 23% (active) → x2.58 average |
+| 1 | **Harvest Wisdom** `token_harvest` | PROC_BONUS | P0 | 1000 | 6.14M | 2.5% | +1.82 / +1.82 xp units | +0.0455 units |
+| 1 | **Growth Spurt** `market_value` | PROC_BONUS | P0 | 1000 | 6.14M | 2.5% | +2.28 / +2.28 xp units | +0.057 units |
+| 1 | **Wisdom Seed** `token_seed` | PROC_BONUS | P0 | 2000 | 23.47M | 2.5% | +2.89 / +2.89 xp units | +0.0723 units |
+| 1 | **Lucky Harvest** `lucky_harvest` | PROC_BONUS | P0 | 500 | 1.67M | 2.5% | +4.56 / +4.56 xp units | +0.114 units |
+| 2 | **Knowledge Crop** `coin_crop` | PROC_BONUS | P10 | 2000 | 428.2M | 2.5% | +5.63 / +5.63 xp units | +0.141 units |
+| 2 | **Scythe** `scythe` | EXPLOSION | P33 | 500 | 808.65M | 2.5% | radius 0 (1 blocks) / radius 0 (1) x1 | +0.13 units |
+| 2 | **Plow** `plow` | LAYER | P47 | 250 | 792.23M | 2.5% | 88.9 / 88.9 blocks | +2.22 units |
+| 2 | **Token Roots** `token_roots` | PROC_BONUS | P99 | 2000 | 629.7B | 2.5% | +12.7 / +12.7 tokens units | +0.318 units |
+| 2 | **Enlightened Harvest** `enlightened_harvest` | PROC_BONUS | P150 | 2000 | 2.78T | 2.5% | +13.7 / +13.7 xp units | +0.343 units |
+| 3 | **Farmer's Insight** `farmers_market` | PROC_BONUS | P310 | 1000 | 10.67T | 2.5% | +21.3 / +21.3 xp units | +0.533 units |
+| 3 | **Sage Crop** `token_crop` | PROC_BONUS | P430 | 1000 | 34.62T | 2.5% | +26.6 / +26.6 xp units | +0.665 units |
+| 3 | **Reaper** `reaper` | EXPLOSION | P630 | 500 | 37.74T | 2.5% | radius 0 (1 blocks) / radius 0 (1) x1 | +0.615 units |
+| 3 | **Scholar Sprout** `token_sprout` | PROC_BONUS | P940 | 2000 | 2.28Qa | 2.5% | +41.8 / +41.8 xp units | +1.05 units |
+| 3 | **Tractor** `tractor` | LAYER | P1.4K | 250 | 184.1T | 2.5% | 511 / 511 blocks | +12.8 units |
+| 3 | **Token Orchard** `token_orchard` | PROC_BONUS | P2.1K | 2000 | 34.63Qa | 2.5% | +37.8 / +37.8 tokens units | +0.945 units |
+| 4 | **Token Blossom** `token_blossom` | PROC_BONUS | P4.2K | 2000 | 353.05Qa | 2.5% | +54.4 / +54.4 tokens units | +1.36 units |
+| 4 | **Ripe Wisdom** `cash_crop` | PROC_BONUS | P8.9K | 1000 | 1.12Qi | 2.5% | +106 / +106 xp units | +2.65 units |
+| 4 | **Overgrowth** `overgrowth` | OVERLOAD | P14K | 100 | 187.3Qa | 2.5% |  |  |
+| 4 | **Crimson Bloom** `crimson_bloom` | PROC_BONUS | P19K | 2000 | 72.21Qi | 2.5% | +129 / +129 xp units | +3.23 units |
+| 4 | **Whirlwind** `whirlwind` | EXPLOSION | P25K | 500 | 14.62Qi | 2.5% | radius 0 (1 blocks) / radius 0 (1) x1 | +2.93 units |
+| 4 | **Wisdom Bloom** `token_bloom` | PROC_BONUS | P41K | 2000 | 1.48Sx | 2.5% | +198 / +198 xp units | +4.95 units |
+| 4 | **Golden Field** `golden_field` | PROC_BONUS | P56K | 1000 | 1.4Sx | 2.5% | +251 / +251 xp units | +6.28 units |
+| 5 | **Credit Grove** `credit_grove` | PROC_BONUS | P89K | 500 | 2.55Sx | 0.01% | +1 / +1 credits units | 0.00055 Credits |
+| 5 | **Token Rain** `token_rain` | PROC_BONUS | P120K | 2000 | 125.94Sx | 2.5% | +135 / +135 tokens units | +3.38 units |
+| 5 | **Gaia's Blessing** `gaias_blessing` | PROC_BONUS | P270K | 1000 | 1.07Sp | 2.5% | +395 / +395 xp units | +9.88 units |
+| 5 | **Wild Growth** `wild_growth` | OVERLOAD | P390K | 100 | 165.41Sx | 2.5% |  |  |
+| 5 | **Monsoon** `monsoon` | EXPLOSION | P800K | 500 | 32.05Sp | 2.5% | radius 0 (1 blocks) / radius 0 (1) x1 | +11.3 units |
+| 2 | **Rare Key Finder** `hoe_rare_keys` | KEY_FINDER | P12 | 500 | 103.08M | 0.25% | 1 key, better keys unlock at levels | 90 keys / active hour |
+| 3 | **Epic Key Finder** `hoe_epic_keys` | KEY_FINDER | P210 | 500 | 1.54T | 0.125% | 1 key, better keys unlock at levels | 45 keys / active hour |
+| 4 | **Legendary Key Finder** `hoe_legendary_keys` | KEY_FINDER | P4.2K | 500 | 56.66Qa | 0.0625% | 1 key, better keys unlock at levels | 22.5 keys / active hour |
+| 5 | **Abyssal Key Finder** `hoe_abyssal_keys` | KEY_FINDER | P89K | 500 | 5.73Sx | 0.03% | 1 key, better keys unlock at levels | 10.8 keys / active hour |
 
 ### Rod
 
@@ -127,6 +196,37 @@ enchants are maxed with 5 prestige stars, so enchant prestige (4^N x the level c
 | 4 | **Pirate's Booty** `pirates_booty` | JACKPOT | P90K | 250 | 701.34Qa | 0.1% | x1.6K the action, ~1 in 333 | +4.8 units |
 | 4 | **Siren Song** `siren_song` | ECHO | P150K | 150 | 555.02Qa | 15% | 15% to repeat the biggest proc | x1.15 on proc payouts |
 | 5 | **Leviathan's Call** `leviathans_call` | CHARGE | P500K | 100 | 261Sx | - | x10 rewards, procs x2 for 45s every 30 active actions | up 71% (active) → x7.43 average |
+| 1 | **Chum** `chum` | LURE | P0 | 20 | 32.42K | - | -10% wait | x1.11 catches |
+| 1 | **Pearl Lure** `token_lure` | PROC_BONUS | P0 | 1000 | 6.14M | 2.5% | +0.966 / +0.966 pearls units | +0.0242 units |
+| 1 | **Fishmonger** `fishmonger` | PROC_BONUS | P0 | 1000 | 6.14M | 2.5% | +1.21 / +1.21 pearls units | +0.0303 units |
+| 1 | **Pearl Finder** `ruby_finder` | PROC_BONUS | P0 | 2000 | 23.47M | 2.5% | +1.53 / +1.53 pearls units | +0.0383 units |
+| 2 | **Angler's Wisdom** `anglers_wisdom` | PROC_BONUS | P15 | 1000 | 290.14M | 2.5% | +2.98 / +2.98 pearls units | +0.0745 units |
+| 2 | **Pearl Catch** `token_catch` | PROC_BONUS | P22 | 2000 | 3.19B | 2.5% | +3.74 / +3.74 pearls units | +0.0935 units |
+| 2 | **Wisdom Pearl** `wisdom_pearl` | PROC_BONUS | P47 | 2000 | 38.12B | 2.5% | +6.04 / +6.04 pearls units | +0.151 units |
+| 2 | **Quick Bite** `quick_bite` | LURE | P99 | 50 | 2.59B | - | -25% wait | x1.33 catches |
+| 2 | **Violet Tide** `crimson_tide` | PROC_BONUS | P150 | 1000 | 728.64B | 2.5% | +7.24 / +7.24 pearls units | +0.181 units |
+| 3 | **Golden Catch** `golden_catch` | PROC_BONUS | P210 | 500 | 682.86B | 2.5% | +9.26 / +9.26 pearls units | +0.232 units |
+| 3 | **Pearl Geyser** `ruby_geyser` | PROC_BONUS | P430 | 2000 | 132.24T | 2.5% | +14.1 / +14.1 pearls units | +0.353 units |
+| 3 | **Market Fresh** `market_fresh` | PROC_BONUS | P630 | 1000 | 138.47T | 2.5% | +17.7 / +17.7 pearls units | +0.443 units |
+| 3 | **Pearl Current** `token_current` | PROC_BONUS | P940 | 1000 | 595.66T | 2.5% | +22.1 / +22.1 pearls units | +0.553 units |
+| 3 | **Deep Knowledge** `deep_knowledge` | PROC_BONUS | P1.4K | 1000 | 2.32Qa | 2.5% | +27.8 / +27.8 pearls units | +0.695 units |
+| 3 | **Pearl Whirlpool** `token_whirlpool` | PROC_BONUS | P2.9K | 2000 | 102.85Qa | 2.5% | +35 / +35 pearls units | +0.875 units |
+| 4 | **Pearl Reef** `ruby_reef` | PROC_BONUS | P4.2K | 1000 | 92.43Qa | 2.5% | +44.3 / +44.3 pearls units | +1.11 units |
+| 4 | **Legendary Catch** `legendary_catch` | PROC_BONUS | P8.9K | 500 | 305.49Qa | 2.5% | +68.4 / +68.4 pearls units | +1.71 units |
+| 4 | **Trawler** `trawler` | MULTI_CATCH | P14K | 500 | 1.61Qi | 2.5% | +58.6 / +58.6 fish | +1.47 fish |
+| 4 | **Pearl Tsunami** `ruby_tsunami` | PROC_BONUS | P25K | 2000 | 204.86Qi | 2.5% | +105 / +105 pearls units | +2.63 units |
+| 4 | **Sage of the Sea** `sage_of_the_sea` | PROC_BONUS | P41K | 2000 | 1.48Sx | 2.5% | +133 / +133 pearls units | +3.33 units |
+| 4 | **Credit Trench** `credit_trench` | PROC_BONUS | P56K | 500 | 380.36Qi | 0.01% | +1 / +1 credits units | 0.00055 Credits |
+| 5 | **Abyssal Call** `abyssal_call` | LURE | P89K | 50 | 146.8Qi | - | -25% wait | x1.33 catches |
+| 5 | **Leviathan's Hoard** `leviathans_hoard` | PROC_BONUS | P120K | 1000 | 32.97Sx | 2.5% | +165 / +165 pearls units | +4.13 units |
+| 5 | **Riptide** `riptide` | OVERLOAD | P190K | 100 | 7.51Sx | 2.5% |  |  |
+| 5 | **Poseidon's Blessing** `poseidons_blessing` | PROC_BONUS | P270K | 500 | 291.41Sx | 2.5% | +209 / +209 pearls units | +5.23 units |
+| 5 | **Kraken's Grasp** `krakens_grasp` | MULTI_CATCH | P580K | 500 | 7.97Sp | 2.5% | +181 / +181 fish | +4.53 fish |
+| 5 | **Heart of the Sea** `heart_of_the_sea` | PROC_BONUS | P800K | 2000 | 449.19Sp | 2.5% | +326 / +326 pearls units | +8.15 units |
+| 2 | **Rare Key Finder** `rod_rare_keys` | KEY_FINDER | P12 | 500 | 103.08M | 0.25% | 1 key, better keys unlock at levels | 90 keys / active hour |
+| 3 | **Epic Key Finder** `rod_epic_keys` | KEY_FINDER | P210 | 500 | 1.54T | 0.125% | 1 key, better keys unlock at levels | 45 keys / active hour |
+| 4 | **Legendary Key Finder** `rod_legendary_keys` | KEY_FINDER | P4.2K | 500 | 56.66Qa | 0.0625% | 1 key, better keys unlock at levels | 22.5 keys / active hour |
+| 5 | **Abyssal Key Finder** `rod_abyssal_keys` | KEY_FINDER | P89K | 500 | 5.73Sx | 0.03% | 1 key, better keys unlock at levels | 10.8 keys / active hour |
 
 
 
